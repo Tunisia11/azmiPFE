@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumini - Premium Architectural Aluminum</title>
+    <meta name="description" content="Discover masterpieces crafted from premium aluminum. High-end doors and windows.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/landing.css">
+    <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+
+    <!-- ================= PUBLIC APP VIEW ================= -->
+    <div id="public-view" class="view active">
+        <header class="navbar">
+            <div class="logo">ALUMINI</div>
+            <nav class="nav-links">
+                <a href="#" class="active">HOME</a>
+                <a href="#shop">SHOP</a>
+                <a href="#deals">DEALS</a>
+                <a href="#about">ABOUT</a>
+                <a href="#contact">CONTACT</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn"><i class="ph ph-magnifying-glass"></i></button>
+                <button class="icon-btn" onclick="app.showLogin()"><i class="ph ph-user"></i></button>
+                <button class="icon-btn"><i class="ph ph-shopping-bag"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero">
+                <!-- Using an elegant placeholder but it will be overridden by the generated background -->
+                <div class="hero-bg" id="hero-bg"></div>
+                <div class="hero-content">
+                    <h1>MASTERPIECES CRAFTED<br>FROM PREMIUM ALUMINUM</h1>
+                    <p>Our company is happy to take up production of custom-made aluminum windows and doors according to individual sizes.</p>
+                    <button class="btn-primary">EXPLORE <i class="ph ph-arrow-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Categories / Pills -->
+            <section class="categories-section" id="shop">
+                <div class="pills-container" id="category-pills">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+
+            <!-- Fresh Arrivals -->
+            <section class="products-section">
+                <div class="section-header">
+                    <div>
+                        <h2>FRESH ARRIVAL</h2>
+                        <p class="subtitle">Fresh styles, new beginnings, discover our latest arrivals!</p>
+                    </div>
+                    <button class="btn-secondary">VIEW ALL <i class="ph ph-arrow-right"></i></button>
+                </div>
+                
+                <div class="product-grid" id="product-grid">
+                    <!-- Injected via JS -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 Alumini. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ================= LOGIN MODAL ================= -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="app.hideLogin()"><i class="ph ph-x"></i></button>
+            <h2>Admin Access</h2>
+            <p>Please enter your credentials to access the dashboard.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="admin" required>
+                </div>
+                <p id="login-error" class="error-msg"></p>
+                <button type="submit" class="btn-primary full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================= ADMIN DASHBOARD VIEW ================= -->
+    <div id="admin-view" class="view">
+        <aside class="sidebar">
+            <div class="logo">ALUMINI <span>ADMIN</span></div>
+            <nav class="side-nav">
+                <a href="#" class="active" data-tab="products"><i class="ph ph-package"></i> Products</a>
+                <a href="#" data-tab="suppliers"><i class="ph ph-truck"></i> Suppliers</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="app.logout()" class="btn-secondary full-width"><i class="ph ph-sign-out"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dash-header">
+                <h2 id="dash-title">Products Management</h2>
+                <button class="btn-primary" onclick="ui.showAddModal()"><i class="ph ph-plus"></i> Add New</button>
+            </header>
+            
+            <div class="dash-content">
+                <table class="data-table">
+                    <thead>
+                        <!-- Injected via JS -->
+                    </thead>
+                    <tbody id="dash-table-body">
+                        <!-- Injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal (for Products/Suppliers) -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content large">
+            <button class="close-btn" onclick="ui.hideAddModal()"><i class="ph ph-x"></i></button>
+            <h2 id="form-title">Add Item</h2>
+            <form id="add-form">
+                <!-- Dynamically injected fields -->
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/data.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>

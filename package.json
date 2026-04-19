@@ -1,0 +1,14 @@
+{
+  "name": "alumora-doors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aluminium doors storefront with SQLite backend, supplier management, and real admin authentication.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --watch --no-warnings server.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
